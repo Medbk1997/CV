@@ -169,13 +169,10 @@ body{font-family:Ubuntu,Arial,sans-serif}
 if(new URLSearchParams(location.search).get('print')==='1')addEventListener('load',function(){window.print()},{once:true});
 </script>
 <style>
- @media print{
-@page{size:A4;margin:0}
-
-</style>
-</body>
-</html>
-html,body{width:188mm;height:252mm;margin:0 auto;overflow:hidden;background:#fff}
+ @media
+ print{
+  @page{size:A4;margin:0}
+ html,body{width:188mm;height:252mm;margin:0 auto;overflow:hidden;background:#fff}
 body{font-size:8.4pt;line-height:1.26;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .toolbar{display:none!important}
 .page{width:188mm;height:252mm;margin:0 auto;overflow:hidden;box-shadow:none;border-top-width:1.4mm}
