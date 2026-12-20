@@ -56,8 +56,8 @@ a:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px;border-r
 .job li:before,.plain li:before{content:'';position:absolute;left:0;top:1.7mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--accent)}
 .plain li b{font-weight:700}
 .small{font-size:7.9pt;color:var(--muted);margin-top:1.6mm}
-@media screen{.toolbar{display:flex}}
-@media print{html,body{width:210mm;height:296mm;overflow:hidden;margin:0!important;padding:0!important}body{background:#fff}.toolbar{display:none}.page{zoom:1!important;height:296mm;margin:0;box-shadow:none;break-after:avoid;page-break-after:avoid}}
+@media screen{.toolbar{display:flex}
+@media print{html,body{width:188mm;height:252mm;overflow:hidden;margin:0!important;padding:0!important}body{background:#fff}.toolbar{display:none}.page{zoom:1!important;height:252mm;margin:0;box-shadow:none;break-after:avoid;page-break-after:avoid}}
 </style>
 <style>
 :root{--ink:#2b0a3d;--muted:#4b5563;--accent:#12abdb;--accent-dark:#0070ad;--soft:#eaf7fb;--line:#c8e5ee}
@@ -68,7 +68,7 @@ body{font-family:Ubuntu,Arial,sans-serif}
 .side{padding-top:8mm;padding-bottom:7mm}
 .photo{height:48mm;margin-bottom:4mm}
 .side h2{margin-top:4mm;margin-bottom:1.5mm;padding-bottom:.8mm}
-.identity-row{display:flex;align-items:flex-start;justify-content:space-between;gap:3mm}
+.identity-row{display:flex;gap:4mm}
  
 .identity-copy{min-width:0;flex:1}
 .identity-copy .name{font-size:17.5pt;white-space:nowrap}
@@ -84,7 +84,10 @@ body{font-family:Ubuntu,Arial,sans-serif}
 </head>
 <body>
 <div class="toolbar">
- <button class="primary" type="button" onclick="window.print()">Exporter en PDF</button>
+<a
+ class=primary
+ href=cv.pdf
+ download>Exporter&nbsp;en&nbsp;PDF</a>
  <span class="toolbar-hint">Dans l’impression, choisissez « Enregistrer au format PDF ».</span>
  <a href="https://medbk1997.github.io/CV/CV-mohammed/">Voir le portfolio interactif</a>
 </div>
@@ -168,71 +171,42 @@ if(new URLSearchParams(location.search).get('print')==='1')addEventListener('loa
 <style>
  @media print{
 @page{size:A4;margin:0}
-html,body{width:210mm;height:296mm;overflow:hidden}
-body{font-size:8.8pt;line-height:1.32}
+
+</style>
+</body>
+</html>
+html,body{width:188mm;height:252mm;margin:0 auto;overflow:hidden;background:#fff}
+body{font-size:8.4pt;line-height:1.26;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .toolbar{display:none!important}
-.page{width:210mm;height:296mm;margin:0;overflow:hidden;box-shadow:none}
-.side{width:61mm;padding:6mm 5mm 5mm}
-.main{width:149mm;padding:6mm 7mm 5mm}
-.photo{height:36mm;margin-bottom:2.5mm}
-.side h2{margin-top:2.8mm;margin-bottom:1.2mm;font-size:9.5pt}
-.side p,.side li{font-size:8.3pt;line-height:1.3}
-.contact-list li{margin-bottom:1mm}
-.label{margin-top:2.2mm;margin-bottom:1mm;font-size:8.7pt}
-.chips{gap:.9mm}
-.chip{padding:.7mm 1.4mm;font-size:7.7pt;line-height:1.2}
-.identity-copy .name{font-size:16pt}
-.role{font-size:10.5pt;margin-top:.8mm}
-.sub{font-size:8.7pt;margin-top:.8mm}
-.portfolio-qr{width:20mm}
-.portfolio-qr img{width:15mm;height:15mm}
-.profile{margin-top:1.8mm;font-size:8.8pt;line-height:1.32}
-.kpis{margin-top:2mm}
-.kpi{padding:1.6mm 2mm}
-.kpi b{font-size:11pt}
-.kpi span{font-size:7.8pt;line-height:1.2}
-.main h2{margin-top:3mm;margin-bottom:1.6mm;font-size:10.5pt}
-.job{margin-bottom:2.6mm;break-inside:auto;page-break-inside:auto}
-.job-title{font-size:9.6pt}
-.org{margin-top:.6mm}
-.job ul{margin-top:1mm}
-.job li{margin-bottom:.55mm;font-size:8.6pt;line-height:1.27}
-.edu{margin-bottom:1.4mm}
-}
-@media print{.job-head h3{font-size:9.6pt}.when{font-size:8.6pt}.plain li{margin-bottom:1mm;font-size:8.6pt;line-height:1.27}}
-@media print{
-@page{size:A4 portrait;margin:0}
-html,body{width:198mm;height:271mm;margin:0 auto;overflow:hidden;background:#fff}
-body{font-size:8.6pt;line-height:1.28}
-.toolbar{display:none!important}
-.page{width:198mm;height:271mm;margin:0 auto;overflow:hidden;box-shadow:none;border-top-width:1.6mm}
-.side{width:57mm;max-height:271mm;padding:5mm 4mm 4mm;overflow:hidden}
-.main{width:141mm;max-height:271mm;padding:5mm 6mm 4mm;overflow:hidden}
-.photo{height:31mm;margin-bottom:2mm}
-.side h2{margin-top:2.2mm;margin-bottom:1mm;font-size:9.2pt}
-.side p,.side li{font-size:8.1pt;line-height:1.26}
-.contact-list li{margin-bottom:.8mm}
-.label{margin-top:1.8mm;margin-bottom:.8mm;font-size:8.4pt}
-.chips{gap:.7mm}
-.chip{padding:.6mm 1.2mm;font-size:7.4pt;line-height:1.15}
-.identity-copy .name{font-size:15pt}
-.role{font-size:10pt;margin-top:.6mm}
-.sub{font-size:8.4pt;margin-top:.6mm}
-.portfolio-qr{width:18mm}
-.portfolio-qr img{width:13.5mm;height:13.5mm}
-.profile{margin-top:1.4mm;font-size:8.6pt;line-height:1.28}
-.kpis{margin-top:1.6mm;gap:1.6mm}
-.kpi{padding:1.3mm 1.7mm}
-.kpi b{font-size:10.5pt}
-.kpi span{font-size:7.6pt;line-height:1.15}
-.main h2{margin-top:2.4mm;margin-bottom:1.3mm;font-size:10.2pt}
-.job{margin-bottom:2mm;break-inside:auto;page-break-inside:auto}
-.job-head h3{font-size:9.3pt}
-.when{font-size:8.4pt}
-.org{margin-top:.4mm}
-.job ul{margin-top:.8mm}
-.job li{margin-bottom:.45mm;font-size:8.4pt;line-height:1.24}
-.plain li{margin-bottom:.8mm;font-size:8.4pt;line-height:1.24}
+.page{width:188mm;height:252mm;margin:0 auto;overflow:hidden;box-shadow:none;border-top-width:1.4mm}
+.side{width:54mm;max-height:252mm;padding:4mm 3.5mm 3.5mm;overflow:hidden}
+.main{width:134mm;max-height:252mm;padding:4.5mm 5.5mm 3.5mm;overflow:hidden}
+.photo{width:44mm;height:29mm;margin:0 auto 1.8mm;overflow:hidden}
+.photo img{display:block;width:44mm;height:29mm;object-fit:cover;object-position:center 20%}
+.side h2{margin-top:2mm;margin-bottom:.9mm;font-size:9pt}
+.side p,.side li{font-size:7.9pt;line-height:1.24}
+.contact-list li{margin-bottom:.7mm}
+.label{margin-top:1.6mm;margin-bottom:.7mm;font-size:8.2pt}
+.chips{gap:.6mm}
+.chip{padding:.55mm 1.1mm;font-size:7.2pt;line-height:1.14}
+.identity-copy .name{font-size:14.5pt}
+.role{font-size:9.6pt;margin-top:.5mm}
+.sub{font-size:8.2pt;margin-top:.5mm}
+.portfolio-qr{width:17mm}
+.portfolio-qr img{display:block;width:13mm;height:13mm}
+.profile{margin-top:1.2mm;font-size:8.4pt;line-height:1.26}
+.kpis{margin-top:1.4mm;gap:1.4mm}
+.kpi{padding:1.2mm 1.5mm}
+.kpi b{font-size:10pt}
+.kpi span{font-size:7.4pt;line-height:1.14}
+.main h2{margin-top:2.2mm;margin-bottom:1.2mm;font-size:10pt}
+.job{margin-bottom:1.8mm;break-inside:auto;page-break-inside:auto}
+.job-head h3{font-size:9.1pt}
+.when{font-size:8.2pt}
+.org{margin-top:.35mm}
+.job ul{margin-top:.7mm}
+.job li{margin-bottom:.4mm;font-size:8.2pt;line-height:1.22}
+.plain li{margin-bottom:.7mm;font-size:8.2pt;line-height:1.22}
 }
 </style>
 </body>
