@@ -1,33 +1,34 @@
-# Relais Gemini du portfolio
+# Relais IA du portfolio
 
-Le relais garde la clé Gemini côté serveur. Ne la placez jamais dans `index.html`, dans Git ou dans une conversation.
+Cloudflare Worker `cv-gemini-relay`, appelé par l'assistant et l'analyse d'offre du portfolio.
+URL : https://cv-gemini-relay.mohammedkella8.workers.dev — `GET /` répond un statut JSON, le portfolio envoie des `POST /` avec l'action `chat` ou `analyze-offer`.
 
-## Déploiement
+Ce dossier contient **exactement le code déployé** (`src/worker.js`, `wrangler.jsonc`). Modifiez-le ici, puis déployez.
 
-Depuis ce dossier, connectez Wrangler à votre compte Cloudflare puis déployez :
+## Fonctionnement
+- **Gemini d'abord** : modèles interrogés par vagues de deux en parallèle (`GEMINI_WAVES`), la première réponse valide l'emporte.
+- **OpenRouter en secours** (`OPENROUTER_MODELS`) : un modèle gratuit d'abord, puis deux modèles payants peu coûteux (crédit OpenRouter).
+- Budget total de 25 s (le portfolio abandonne à 30 s), 8 s par appel.
+- Seules les origines `https://medbk1997.github.io` et `http://localhost:8000` sont acceptées ; taille des messages limitée.
+- Les faits du CV sont dans `SYSTEM_PROMPT` : **les mettre à jour à chaque changement du CV** (le CV fait foi).
 
-```powershell
+## Clés (secrets Cloudflare, jamais dans Git ni dans une conversation)
+- `GEMINI_API_KEY` : clé Google AI Studio (https://aistudio.google.com/apikey)
+- `OPENROUTER_API_KEY` : clé OpenRouter (https://openrouter.ai/keys)
+
+Tableau de bord Cloudflare : **Workers & Pages → `cv-gemini-relay` → Settings → Variables and Secrets**.
+
+## Déployer
+Depuis ce dossier :
+```
 npx wrangler login
 npx wrangler deploy
 ```
 
-Le Worker autorise le portfolio publié (`https://medbk1997.github.io`) et le serveur local de développement (`http://localhost:8000`). Adaptez `ALLOWED_ORIGINS` dans `wrangler.toml` si le domaine du portfolio change.
+## Tester sans déployer
+```
+npx wrangler dev --remote --port 8787 --var DEV_ORIGIN:http://localhost:8787
+```
+puis envoyer les requêtes avec l'en-tête `Origin: http://localhost:8787`. Ajouter `--var DEV_SKIP_GEMINI:1` pour tester uniquement le secours OpenRouter.
 
-## Où saisir la clé
-
-Dans le tableau de bord Cloudflare : **Workers & Pages → `cv-gemini-relay` → Settings → Variables and Secrets → Add → Secret**.
-
-- Nom : `GEMINI_API_KEY`
-- Valeur : votre clé créée dans [Google AI Studio](https://aistudio.google.com/apikey)
-
-En ligne de commande, l’équivalent est `npx wrangler secret put GEMINI_API_KEY` depuis ce dossier. La valeur est demandée dans le terminal et n'est pas écrite dans les fichiers du projet.
-
-## Relier le portfolio
-
-L'URL communiquée pour ce Worker est `https://cv-gemini-relay.mohammedkella8.workers.dev`. Une requête `GET /` doit répondre `cv-gemini-relay is running`; le portfolio envoie des requêtes `POST /` avec une action `chat` ou `analyze-offer`. Le chemin Gemini direct `/v1beta/models/gemini-1.5-flash:generateContent` n'est pas utilisé par cette intégration.
-
-Après avoir déployé cette version du Worker et vérifié que la clé secrète `GEMINI_API_KEY` est configurée, collez `https://cv-gemini-relay.mohammedkella8.workers.dev/` dans `CONFIG.relayUrl` au début du script de `index.html`. Laissez cette valeur vide tant que le Worker n'accepte pas les requêtes `POST /` : l'assistant et l'analyse par mots-clés resteront locaux.
-
-Avant de publier l'URL du Worker, configurez également une règle Cloudflare de limitation de débit sur les requêtes `POST` vers ce Worker afin de réduire les abus et la consommation de quota Gemini.
-
-Les questions et le texte d'une offre soumis lorsque le relais est activé sont transmis à Google Gemini. Ne collez pas de données personnelles ou confidentielles dans l'offre.
+Les questions et le texte d'une offre sont transmis à Google Gemini ou à OpenRouter : ne pas y coller de données personnelles ou confidentielles.

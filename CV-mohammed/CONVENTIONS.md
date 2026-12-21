@@ -14,7 +14,7 @@ Dépôt : github.com/Medbk1997/CV (racine `C:\CV`, le site est dans `CV-mohammed
 ## Fichiers
 - `index.html` : portfolio interactif (Tailwind compilé, icônes Lucide, assistant IA via le relais).
 - `cv.html` : CV une page A4, export PDF par `window.print()` (et `?print=1`).
-- `worker/` : relais Cloudflare vers Gemini ; la clé reste un secret Cloudflare, jamais dans le code.
+- `worker/` : relais Cloudflare (Gemini, puis OpenRouter en secours) ; code identique au déploiement, clés en secrets Cloudflare, jamais dans le code. Mettre à jour `SYSTEM_PROMPT` à chaque changement du CV.
 - `assets/` : **toutes** les ressources (polices, CSS, scripts, images, logos). Autonomie obligatoire : aucune ressource chargée depuis un site externe (CDN, Google Fonts, raw.githubusercontent…). Un nouveau logo ou une nouvelle police se télécharge dans `assets/`.
 - `assets/logos/originaux/` : fichiers sources des logos Sogeti et URSSAF (non utilisés par les pages).
 - `tailwind.config.cjs` : après tout ajout ou changement de classes Tailwind ou d'icône Lucide dans `index.html`, lancer `npm run build` (CSS + icônes).
