@@ -11,7 +11,8 @@
     "build:css": "tailwindcss -c tailwind.config.cjs -i tools/tailwind.input.css -o assets/css/tailwind.css --minify",
     "screenshots": "node tools/screenshots.mjs",
     "build:icons": "node tools/build-icons.mjs",
-    "build": "npm run build:css && npm run build:icons"
+    "build": "npm run build:css && npm run build:icons",
+    "pdf": "node tools/pdf.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

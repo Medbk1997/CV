@@ -113,21 +113,48 @@ test('les liens vers le CV et le contact sont corrects', async ({ page }) => {
   await expect(page.locator('a[href="https://www.linkedin.com/in/mkellabennani"]').first()).toBeAttached();
 });
 
+test('la vue simple des outils est affichée par défaut', async ({ page }) => {
+  await page.locator('#ecosysteme').scrollIntoViewIfNeeded();
+  await expect(page.locator('#gxSimple')).toBeVisible();
+  await expect(page.locator('#galaxy')).toBeHidden();
+  await expect(page.locator('.vs-switch button[data-view="galaxy"]')).toContainText('Premium');
+});
+
 test.describe('galaxie des outils', () => {
   // Animation arrêtée (préférence « réduire les animations ») pour cliquer des logos immobiles.
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     await page.locator('#ecosysteme').scrollIntoViewIfNeeded();
+    await page.locator('.vs-switch button[data-view="galaxy"]').click();
   });
 
-  test('HP ALM au centre et les 13 autres outils affichés', async ({ page }) => {
-    await expect(page.locator('#gxStage .gx-node')).toHaveCount(14);
-    await expect(page.locator('#gxStage .gx-node.sun')).toHaveAttribute('data-id', 'alm');
+  test('mission EDF par défaut : GitLab CI au centre et les 9 autres outils', async ({ page }) => {
+    await expect(page.locator('.gx-mis[data-mission="edf"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#gxStage .gx-node')).toHaveCount(10);
+    await expect(page.locator('#gxStage .gx-node.sun')).toHaveAttribute('data-id', 'gitlab');
+    await expect(page.locator('#gxStage .gx-node[data-id="vdi"]')).toHaveCount(1);
     await expect(page.locator('#gxStage .gx-station')).toHaveCount(5);
   });
 
+  test('mission URSSAF : HP ALM au centre, sans les outils EDF', async ({ page }) => {
+    await page.locator('.gx-mis[data-mission="urssaf"]').click();
+    await expect(page.locator('.gx-mis[data-mission="urssaf"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#gxStage .gx-node.sun')).toHaveAttribute('data-id', 'alm');
+    await expect(page.locator('#gxStage .gx-node')).toHaveCount(10);
+    await expect(page.locator('#gxStage .gx-node[data-id="vdi"]')).toHaveCount(0);
+    await expect(page.locator('#gxIntroG')).toContainText('URSSAF');
+    await page.locator('.gx-mis[data-mission="edf"]').click();
+    await expect(page.locator('#gxStage .gx-node.sun')).toHaveAttribute('data-id', 'gitlab');
+  });
+
+  test('VDI : les pipelines GitLab CI lancent les tests', async ({ page }) => {
+    await page.locator('#gxStage .gx-node[data-id="vdi"]').dispatchEvent('click');
+    await expect(page.locator('#gxDetail')).toContainText('GitLab CI → VDI');
+  });
+
   test('un logo affiche sa fiche et ses relations', async ({ page }) => {
+    await page.locator('.gx-mis[data-mission="urssaf"]').click();
     await page.locator('#gxStage .gx-node[data-id="uft"]').dispatchEvent('click');
     const detail = page.locator('#gxDetail');
     await expect(detail).toContainText('UFT One');
@@ -135,8 +162,8 @@ test.describe('galaxie des outils', () => {
   });
 
   test('une étape affiche ses outils', async ({ page }) => {
-    await page.locator('#gxStage .gx-station').nth(3).dispatchEvent('click');
-    await expect(page.locator('#gxDetail')).toContainText('Suivi des anomalies');
+    await page.locator('#gxStage .gx-station').nth(4).dispatchEvent('click');
+    await expect(page.locator('#gxDetail')).toContainText('Anomalies et qualité');
     await expect(page.locator('#gxDetail')).toContainText('Jira');
   });
 
@@ -165,7 +192,6 @@ test.describe('galaxie des outils', () => {
 
   test('la vue simple remplace la galaxie et le choix est mémorisé', async ({ page }) => {
     await expect(page.locator('#galaxy')).toBeVisible();
-    await expect(page.locator('#gxSimple')).toBeHidden();
     await page.getByRole('button', { name: 'Vue simple' }).click();
     await expect(page.locator('#gxSimple')).toBeVisible();
     await expect(page.locator('#galaxy')).toBeHidden();

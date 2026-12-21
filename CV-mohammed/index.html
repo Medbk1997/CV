@@ -110,6 +110,25 @@ body{font-family:Ubuntu,'Segoe UI',Arial,sans-serif}
 .timeline-dot{background:var(--sogeti-blue);box-shadow:0 0 0 4px rgba(138,92,176,.16)}
 .skill:hover{border-color:var(--sogeti-cyan);color:var(--sogeti-blue);background:rgba(138,92,176,.08)}
 .dark .skill:hover{color:#c3a9d9}
+
+/* ---------- Galaxie premium : or sur violet nuit ---------- */
+.vs-switch button.vs-gold{position:relative}
+.vs-premium{margin-left:6px;font:700 10px/1 Ubuntu,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;color:#3b2a00;background:linear-gradient(110deg,#b8862b 0%,#f5d77a 35%,#fff3c4 50%,#f5d77a 65%,#b8862b 100%);background-size:220% 100%;animation:gxShine 4s linear infinite;box-shadow:0 1px 6px rgba(212,165,55,.45)}
+.vs-switch button.vs-gold[aria-pressed=true]{background:linear-gradient(135deg,#2b0a3d,#4a1d63);color:#f5d77a;box-shadow:inset 0 0 0 1px rgba(245,215,122,.6)}
+.dark .vs-switch button.vs-gold[aria-pressed=true]{background:linear-gradient(135deg,#2b0a3d,#4a1d63);color:#f5d77a}
+.gx-panel{border:1.5px solid transparent;background:radial-gradient(120% 90% at 50% 45%,#2a1240 0%,#140920 55%,#0b0612 100%) padding-box,linear-gradient(135deg,#f5d77a,#8a6416 30%,#f5d77a 55%,#6b4a0e 80%,#f5d77a) border-box;box-shadow:0 18px 50px -22px rgba(212,165,55,.55)}
+.gx-premium{position:absolute;right:14px;top:12px;z-index:30;font:700 10.5px/1 Ubuntu,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3b2a00;padding:6px 10px;border-radius:999px;background:linear-gradient(110deg,#b8862b 0%,#f5d77a 35%,#fff3c4 50%,#f5d77a 65%,#b8862b 100%);background-size:220% 100%;animation:gxShine 4s linear infinite;box-shadow:0 2px 12px rgba(212,165,55,.5)}
+.gx-node.sun{box-shadow:0 0 0 5px rgba(245,215,122,.55),0 0 60px rgba(245,196,81,.75);border-color:#f5d77a}
+.gx-missions{gap:6px;padding:4px 6px}
+.gx-mis{display:inline-flex;align-items:center;gap:6px;font:600 11.5px Ubuntu,Arial,sans-serif;color:#efe7f5;background:transparent;border:1px solid transparent;border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer}
+.gx-mis img{width:20px;height:20px}
+.gx-mis[aria-pressed=true]{color:#2b0a3d;background:linear-gradient(135deg,#f5d77a,#e0b54a);border-color:#fff3c4}
+.gx-mis:focus-visible{outline:3px solid #f5d77a;outline-offset:2px}
+#gxDetail{border-top:3px solid #e0b54a}
+.gx-node.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px #e0b54a}
+@keyframes gxShine{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){.vs-premium,.gx-premium{animation:none}}
+@media (max-width:639px){.gx-premium{display:none}.gx-mis-l{display:none}.gx-mis{padding:3px 8px 3px 3px;font-size:11px}}
 </style>
 <link rel="stylesheet" href="assets/css/tailwind.css">
 </head>
@@ -151,10 +170,10 @@ body{font-family:Ubuntu,'Segoe UI',Arial,sans-serif}
 </div></section>
 
 <!-- ECOSYSTEM -->
-<section id="ecosysteme" class="section-block scroll-mt-24 py-8 sm:py-10"><div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><p class="eyebrow mb-2">environnement.mission</p><div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">Mon environnement et mes outils</h2><span class="tag tag-live">● running</span></div><p id="gxIntroS" class="vs-off mt-2 max-w-3xl text-sm leading-7 text-zinc-500 dark:text-zinc-400">Les cinq étapes de mon cycle QA et les outils que j’y utilise, sur les missions URSSAF et EDF.</p><p id="gxIntroG" class="mt-2 max-w-3xl text-sm leading-7 text-zinc-500 dark:text-zinc-400">Sur les missions URSSAF, HP ALM pilote la campagne de test, des exigences jusqu’aux rapports. Sur la mission EDF, l’exécution passe par Playwright et GitLab CI, et le suivi des anomalies, de la qualité et le reporting par Jira.</p></div><div class="vs-switch" role="group" aria-label="Affichage des outils"><button type="button" data-view="galaxy" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg>Galaxie</button><button type="button" data-view="simple" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Vue simple</button></div></div>
+<section id="ecosysteme" class="section-block scroll-mt-24 py-8 sm:py-10"><div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><p class="eyebrow mb-2">environnement.mission</p><div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">Mon environnement et mes outils</h2><span class="tag tag-live">● running</span></div><p id="gxIntroS" class="mt-2 max-w-3xl text-sm leading-7 text-zinc-500 dark:text-zinc-400">Les cinq étapes de mon cycle QA et les outils que j’y utilise, sur les missions URSSAF et EDF.</p><p id="gxIntroG" class="vs-off mt-2 max-w-3xl text-sm leading-7 text-zinc-500 dark:text-zinc-400">Sur les missions URSSAF, HP ALM pilote la campagne de test, des exigences jusqu’aux rapports. Sur la mission EDF, l’exécution passe par Playwright et GitLab CI, et le suivi des anomalies, de la qualité et le reporting par Jira.</p></div><div class="vs-switch" role="group" aria-label="Affichage des outils"><button type="button" data-view="simple" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Vue simple</button><button type="button" data-view="galaxy" aria-pressed="false" class="vs-gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg>Galaxie<span class="vs-premium">✦ Premium</span></button></div></div>
 <div id="gxWrap" class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
 <div id="galaxy" class="gx-panel">
-<div class="gx-stage" id="gxStage" role="group" aria-label="Galaxie des outils : HP ALM au centre, un amas par étape du cycle QA"><canvas aria-hidden="true"></canvas><div class="gx-tip" aria-hidden="true"></div><div class="gx-badge"><img src="assets/logos/edf.png" alt=""><img src="assets/logos/urssaf.png" alt=""><img src="assets/logos/sogeti.png" alt="">Missions EDF et URSSAF · Sogeti</div></div>
+<div class="gx-stage" id="gxStage" role="group" aria-label="Galaxie des outils : HP ALM au centre, un amas par étape du cycle QA"><canvas aria-hidden="true"></canvas><div class="gx-tip" aria-hidden="true"></div><div class="gx-badge gx-missions" role="group" aria-label="Mission affichée dans la galaxie"><img src="assets/logos/sogeti.png" alt="Sogeti" title="Sogeti"><button type="button" class="gx-mis" data-mission="edf" aria-pressed="true"><img src="assets/logos/edf.png" alt=""><span class="gx-mis-l">Mission </span>EDF</button><button type="button" class="gx-mis" data-mission="urssaf" aria-pressed="false"><img src="assets/logos/urssaf.png" alt=""><span class="gx-mis-l">Mission </span>URSSAF</button></div><span class="gx-premium" aria-hidden="true">✦ Premium</span></div>
 <div class="gx-bar"><div class="gx-row" id="gxFlows" role="group" aria-label="Flux de travail affichés"></div><div class="gx-row gx-foot"><button type="button" class="gx-btn" id="gxPause" aria-pressed="false">Mettre en pause</button><span>Liens d’intégration : d’après la documentation des éditeurs.</span></div></div>
 </div>
 <div id="gxDetail" class="gx-detail surface rounded-2xl p-4" aria-live="polite"><p class="gx-hint">Cliquez sur un logo ou sur une étape pour afficher son rôle dans le cycle QA.</p></div>
@@ -215,7 +234,12 @@ const TOOLS_USED=[{n:"PostgreSQL",h:"4169E1",p:"M23.5594 14.7228a.5269.5269 0 0 
  {n:"GitLab",h:"FC6D26",p:"m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"},
  {n:"Bash",h:"4EAA25",p:"M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"},
  {n:'HP ALM',h:'0B6BCB',m:'ALM'},
- {n:'UFT One',h:'E8590C',m:'UFT'}];
+ {n:'UFT One',h:'E8590C',m:'UFT'},
+ {n:'VDI',h:'5B4B8A',m:'VDI'},
+ {n:'VS Code',h:'007ACC',m:'VS'},
+ {n:'TypeScript / JavaScript',h:'3178C6',m:'TS'},
+ {n:'Confluence',h:'0052CC',m:'CF'},
+ {n:'Rapports Playwright',h:'2EAD33',m:'RPT'}];
 const TOOLS_DISCOVER=[{n:'Playwright',h:'2EAD33',m:'PW'},
  {n:"Docker",h:"2496ED",p:"M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"},
  {n:"k6",h:"7D64FF",p:"M24 23.646H0L7.99 6.603l4.813 3.538L19.08.354Zm-8.8-3.681h.052a2.292 2.292 0 0 0 1.593-.64 2.088 2.088 0 0 0 .685-1.576 1.912 1.912 0 0 0-.66-1.511 2.008 2.008 0 0 0-1.37-.59h-.04a.716.716 0 0 0-.199.027l1.267-1.883-1.01-.705-.477.705-1.22 1.864c-.21.31-.386.582-.495.77-.112.2-.21.41-.29.625a1.942 1.942 0 0 0-.138.719 2.086 2.086 0 0 0 .676 1.558c.422.411.989.641 1.578.64Zm-5.365-2.027 1.398 1.978h1.496l-1.645-2.295 1.46-2.029-.97-.671-.427.565-1.314 1.853v-3.725l-1.31-1.068v7.37h1.31v-1.98Zm5.367.792a.963.963 0 1 1 0-1.927h.009a.941.941 0 0 1 .679.29.897.897 0 0 1 .29.668.978.978 0 0 1-.977.967Z"},
@@ -266,8 +290,13 @@ const TOOL_KB=[
  {n:'Apache Kafka',al:['apache kafka','kafka'],a:'Apache Kafka fait partie de l’environnement technique de ses tests. Pour le détail de son usage, le plus simple est d’en discuter directement avec lui : '+EMAIL+'.',nx:['Quels outils maîtrise-t-il ?']},
  {n:'Bash',al:['bash','shell'],a:'Bash : Mohammed a écrit plusieurs scripts qui analysent les fichiers de sortie des batchs. Ils facilitent l’analyse des traitements batch et des résultats de recette.',nx:['Quelles sont ses réalisations ?']},
  {n:'GitHub Actions',al:['github actions'],a:'GitHub Actions est dans sa liste d’outils à découvrir. Il ne l’a pas encore utilisé en mission.',nx:['Le CV cite GitLab et GitHub pour le versioning.']},
- {n:'GitHub / GitLab',al:['github','gitlab','git'],a:'GitHub / GitLab : Mohammed les utilise pour le versioning sur sa mission.',nx:['Le CV cite GitLab et GitHub pour le versioning.']},
- {n:'CI/CD',al:['ci/cd','cicd','ci cd','integration continue'],a:'Le CV de référence ne mentionne pas de pratique CI/CD. Il cite GitLab et GitHub pour le versioning.',nx:['Quels outils maîtrise-t-il ?']},
+ {n:'GitHub / GitLab',al:['github','gitlab','git'],a:'GitLab : sur la mission EDF, le code des tests Playwright y est versionné et les pipelines GitLab CI lancent les tests sur les VDI. Sur la mission URSSAF, GitLab et GitHub servaient au versioning.',nx:['Qu’en est-il de Playwright ?','Quels outils maîtrise-t-il ?']},
+ {n:'CI/CD',al:['ci/cd','cicd','ci cd','integration continue','pipeline','pipelines','gitlab ci'],a:'CI/CD : sur la mission EDF, les pipelines GitLab CI lancent les campagnes de tests Playwright sur les VDI, et Mohammed suit les résultats à chaque livraison.',nx:['Qu’en est-il de Playwright ?','Quels outils maîtrise-t-il ?']},
+ {n:'VDI',al:['vdi','poste virtuel','postes virtuels','virtual desktop','bureau virtuel'],a:'VDI : sur la mission EDF, les pipelines GitLab CI déclenchent l’exécution des tests Playwright sur des postes de travail virtuels (VDI).',nx:['Qu’en est-il de Playwright ?']},
+ {n:'VS Code',al:['vs code','vscode','visual studio code'],a:'VS Code : l’éditeur avec lequel Mohammed écrit et maintient ses tests Playwright sur la mission EDF.',nx:['Qu’en est-il de Playwright ?']},
+ {n:'TypeScript / JavaScript',al:['typescript','javascript'],a:'TypeScript / JavaScript : le langage dans lequel Mohammed écrit ses tests Playwright sur la mission EDF.',nx:['Qu’en est-il de Playwright ?']},
+ {n:'Confluence',al:['confluence'],a:'Confluence : Mohammed l’utilise pour la documentation de mission.',nx:['Quels outils maîtrise-t-il ?']},
+ {n:'Rapports Playwright',al:['rapport playwright','rapports playwright','trace viewer','traces playwright'],a:'Rapports Playwright : Mohammed analyse les rapports d’exécution, les traces et les captures pour comprendre les échecs et qualifier les anomalies, ensuite suivies dans Jira.',nx:['Qu’en est-il de Playwright ?']},
  {n:'Playwright',al:['playwright'],a:'Playwright : c’est l’outil de sa nouvelle mission chez EDF, commencée en novembre 2026, pour automatiser les tests Web et les intégrer aux pipelines GitLab. Il suit aussi une formation Playwright (2026–2027) et utilise l’IA pour accélérer l’écriture des tests, qu’il relit, exécute et corrige.',nx:['Comment utilise-t-il l’IA ?','Quelle est sa méthode de travail ?']},
  {n:'Docker',al:['docker'],a:'Docker est dans sa liste d’outils à découvrir, pour des environnements de test reproductibles. Il ne l’a pas encore utilisé en mission.',nx:['Qu’en est-il de Playwright ?']},
  {n:'k6',al:['k6'],a:'k6 est dans sa liste d’outils à découvrir, pour les tests de performance. Il ne l’a pas encore utilisé en mission.',nx:['Qu’en est-il de Playwright ?']}
@@ -284,7 +313,6 @@ const UNKNOWN=[
  {n:'JMeter',al:['jmeter','gatling','locust'],f:'Les tests de performance ne font pas partie de son périmètre actuel, et k6 est dans sa liste d’outils à découvrir.'},
  {n:'Python',al:['python'],f:'Côté scripts, il utilise Bash et SQL.'},
  {n:'Java',al:['java'],f:'Côté scripts, il utilise Bash et SQL.'},
- {n:'JavaScript',al:['javascript','typescript'],f:'Côté scripts, il utilise Bash et SQL, et Playwright s’écrit en JavaScript ou en TypeScript.'},
  {n:'Jenkins',al:['jenkins','azure devops','teamcity','sonarqube'],f:'Côté versioning, le CV mentionne GitLab et GitHub.'},
  {n:'Kubernetes',al:['kubernetes','terraform','ansible'],f:'Côté environnements, il prépare les environnements de test et un serveur distant d’exécution.'},
  {n:'TestRail',al:['testrail','xray','zephyr','squash'],f:'Côté gestion des tests, il utilise HP ALM, Jira et Redmine.'},
@@ -358,16 +386,22 @@ const MISSION=[
  {id:'jira',kind:'used',n:'Jira',cat:'Anomalies',st:['anomalies'],txt:'Création et suivi des anomalies.'},
  {id:'redmine',kind:'used',n:'Redmine',cat:'Anomalies',st:['anomalies'],txt:'Création et suivi des anomalies.'},
  {id:'github',kind:'used',n:'GitHub',cat:'Versioning',st:['livraison'],txt:'Versioning dans la chaîne de livraison.'},
- {id:'gitlab',kind:'used',n:'GitLab',cat:'Versioning et CI/CD',st:['exec','livraison'],txt:'Versioning sur la mission URSSAF ; pipelines CI/CD qui exécutent les tests Playwright sur la mission EDF.'},
+ {id:'gitlab',kind:'used',n:'GitLab',cat:'Versioning et CI/CD',st:['exec','livraison'],txt:'Mission EDF : cœur de la chaîne de test. Le code des tests Playwright est versionné dans GitLab, et les pipelines GitLab CI lancent les campagnes sur les VDI. Sur la mission URSSAF : versioning.'},
  {id:'playwright',kind:'used',n:'Playwright',cat:'Automatisation des tests Web',st:['exec'],txt:'Outil de ma mission EDF depuis novembre 2026 : automatisation des tests Web, intégrée aux pipelines GitLab.'},
+ {id:'vdi',kind:'used',n:'VDI',cat:'Postes de travail virtuels',st:['exec'],txt:'Mission EDF : les pipelines GitLab CI déclenchent l’exécution des tests Playwright sur les VDI.'},
+ {id:'vscode',kind:'used',n:'VS Code',cat:'Éditeur de code',st:['exec'],txt:'Mission EDF : écriture et maintenance des tests Playwright.'},
+ {id:'ts',kind:'used',n:'TypeScript / JavaScript',cat:'Langage des tests',st:['exec'],txt:'Mission EDF : langage dans lequel sont écrits les tests Playwright.'},
+ {id:'confluence',kind:'used',n:'Confluence',cat:'Documentation',st:['besoin'],txt:'Documentation de la mission.'},
+ {id:'pwreport',kind:'used',n:'Rapports Playwright',cat:'Analyse des résultats',st:['exec','anomalies'],txt:'Mission EDF : rapports d’exécution, traces et captures pour analyser les échecs et qualifier les anomalies.'},
  {id:'docker',kind:'discover',n:'Docker',cat:'Environnements',st:['exec','livraison'],txt:'À découvrir, pour des environnements de test reproductibles.'},
  {id:'k6',kind:'discover',n:'k6',cat:'Performance',st:['exec'],txt:'À découvrir, pour les tests de performance.'},
  {id:'actions',kind:'discover',n:'GitHub Actions',cat:'Livraison continue',st:['livraison'],txt:'À découvrir, pour lancer les tests automatiquement à chaque livraison.'}
 ];
 /* ---------- Vue simple des outils ---------- */
-const VS_STAGES=[['Pilotage et conception','Exigences, plan de test, campagnes',['alm','jira']],['Exécution et automatisation','Tests fonctionnels, API et automatisés',['playwright','uft','postman']],['Données et batchs','Contrôles SQL, flux, traitements',['sql','kafka','bash']],['Suivi des anomalies','Création, suivi, résolution',['alm','jira','redmine']],['Versions et livraison','Versioning, pipelines CI/CD, Go/No-Go',['gitlab','github']]];
+const VS_STAGES=[['Pilotage et conception','Exigences, plan de test, documentation',['alm','jira','confluence']],['Exécution et automatisation','Tests fonctionnels, API et automatisés',['playwright','uft','postman','vdi']],['Données et batchs','Contrôles SQL, flux, traitements',['sql','kafka','bash']],['Suivi des anomalies','Création, suivi, résolution',['alm','jira','redmine']],['Versions et livraison','Versioning, pipelines GitLab CI qui lancent les tests, Go/No-Go',['gitlab','github']]];
 const VS_DARK=['181717','231F20'];
-function vsLogo(id){const t=toolOf(mById(id).n);return t.p?`<span class="vs-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${VS_DARK.includes(t.h)?'currentColor':'#'+t.h}" d="${t.p}"/></svg></span>`:`<span class="vs-logo"><span class="vs-mono" style="background:#${t.h}" aria-hidden="true">${t.m}</span></span>`}
+const vsShade=h=>'rgb('+[0,2,4].map(i=>Math.round(parseInt(h.substr(i,2),16)*.68)).join(',')+')';
+function vsLogo(id){const t=toolOf(mById(id).n);return t.p?`<span class="vs-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${VS_DARK.includes(t.h)?'currentColor':'#'+t.h}" d="${t.p}"/></svg></span>`:`<span class="vs-logo"><span class="vs-mono" style="background:${vsShade(t.h)}" aria-hidden="true">${t.m}</span></span>`}
 const vsName=id=>id==='kafka'?'Kafka':mById(id).n;
 function renderToolsView(){
  const box=$('#gxSimple');if(!box)return;
@@ -379,7 +413,7 @@ function renderToolsView(){
   if(save)try{localStorage.setItem('mkb-tools-view',v)}catch(e){}};
  btns.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view,true)));
  let saved=null;try{saved=localStorage.getItem('mkb-tools-view')}catch(e){}
- setView(saved==='simple'?'simple':'galaxy',false);
+ setView(saved==='galaxy'?'galaxy':'simple',false);
 }
 /* ---------- Galaxie des outils (flux colorés) ---------- */
 const mById=id=>MISSION.find(m=>m.id===id);
@@ -390,13 +424,41 @@ function vis(it){
  if(t.p)return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#${t.h}" d="${t.p}"/></svg>`;
  return `<span class="gx-mono" style="color:#${t.h}">${t.m}</span>`;
 }
-const GX_ORDER=STAGES.map(s=>s[0]);
-const gxStage=s=>(STAGES.find(x=>x[0]===s)||[s,s])[1];
-const GX_SUB={besoin:'ALM · exigences, plan de test',exec:'ALM · Test Lab',donnees:'base, flux, batchs',anomalies:'ALM · Defects',livraison:'ALM · rapports, Go/No-Go'};
-const GX_CLUSTER={besoin:[],exec:['uft','postman','playwright','k6'],donnees:['sql','kafka','bash'],anomalies:['jira','redmine'],livraison:['github','gitlab','docker','actions']};
 const GX_TYPES={module:['Module ALM',3.2,false],usage:['Usage en mission',1.4,false],integ:['Intégration documentée',2.4,false],futur:['À découvrir',1.8,true]};
-const GX_FLOWS={campagne:['Campagne de test','#c084fc'],donnees:['Données & API','#67e8f9'],anomalies:['Anomalies','#fb7185'],livraison:['Livraison','#86efac'],cicd:['Demain : CI/CD','#fbbf24']};
-const GX_LINKS=[
+const GX_MISSIONS={
+ edf:{center:'gitlab',label:'GitLab CI',
+  aria:'Galaxie des outils de la mission EDF : GitLab CI au centre, un amas par étape du cycle de test automatisé',
+  intro:'Sur la mission EDF, GitLab CI est au cœur de la chaîne : le code des tests Playwright y est versionné, et les pipelines lancent les campagnes sur les VDI. Les rapports d’exécution servent à qualifier les anomalies, suivies dans Jira.',
+  stages:[['besoin','Besoin et documentation'],['ecriture','Écriture des tests'],['exec','Exécution sur VDI'],['analyse','Analyse des résultats'],['anomalies','Anomalies et qualité']],
+  sub:{besoin:'Confluence · documentation',ecriture:'GitLab · code des tests',exec:'GitLab CI · pipelines → VDI',analyse:'rapports, traces, captures',anomalies:'Jira · suivi et reporting'},
+  cluster:{besoin:['confluence'],ecriture:['vscode','ts','playwright'],exec:['vdi','docker','k6'],analyse:['pwreport'],anomalies:['jira']},
+  flows:{pipeline:['Pipeline de test','#f5c451'],resultats:['Résultats','#67e8f9'],anomalies:['Anomalies','#fb7185'],doc:['Documentation','#86efac'],cicd:['À découvrir','#c084fc']},
+  links:[
+ ['gitlab','@ecriture','module','pipeline','GitLab : le code des tests Playwright est versionné dans le dépôt de la mission.'],
+ ['gitlab','@exec','module','pipeline','GitLab CI : les pipelines lancent les campagnes de tests automatisés.'],
+ ['gitlab','vdi','module','pipeline','GitLab CI → VDI : les pipelines déclenchent l’exécution des tests Playwright sur les postes de travail virtuels.'],
+ ['gitlab','@analyse','module','resultats','GitLab CI : chaque exécution du pipeline produit ses résultats, suivis à chaque livraison.'],
+ ['vscode','@ecriture','usage','pipeline','VS Code : écriture et maintenance des tests Playwright.'],
+ ['ts','playwright','usage','pipeline','TypeScript / JavaScript : langage dans lequel sont écrits les tests Playwright.'],
+ ['playwright','@ecriture','usage','pipeline','Playwright : tests Web de bout en bout, structurés avec Page Object Model et fixtures.'],
+ ['playwright','gitlab','usage','pipeline','Playwright → GitLab CI : les tests sont lancés par les pipelines.'],
+ ['vdi','@exec','usage','pipeline','VDI : postes de travail virtuels sur lesquels s’exécutent les tests.'],
+ ['pwreport','@analyse','usage','resultats','Rapports Playwright : traces et captures pour analyser les échecs.'],
+ ['pwreport','jira','usage','anomalies','Les anomalies qualifiées à partir des rapports sont créées et suivies dans Jira.'],
+ ['jira','@anomalies','usage','anomalies','Jira : suivi des anomalies, de la qualité et reporting.'],
+ ['confluence','@besoin','usage','doc','Confluence : documentation de la mission.'],
+ ['docker','@exec','futur','cicd','Docker (à découvrir) : des environnements de test reproductibles.'],
+ ['playwright','docker','futur','cicd','Playwright → Docker : une image officielle contient les navigateurs et leurs dépendances.'],
+ ['k6','@exec','futur','cicd','k6 (à découvrir) : tests de performance.']
+  ]},
+ urssaf:{center:'alm',label:'HP ALM',
+  aria:'Galaxie des outils de la mission URSSAF : HP ALM au centre, un amas par étape du cycle QA',
+  intro:'Sur la mission URSSAF, HP ALM pilotait la campagne de test, des exigences jusqu’aux rapports, avec UFT One pour l’automatisation et Jira ou Redmine pour les anomalies.',
+  stages:STAGES,
+  sub:{besoin:'ALM · exigences, plan de test',exec:'ALM · Test Lab',donnees:'base, flux, batchs',anomalies:'ALM · Defects',livraison:'ALM · rapports, Go/No-Go'},
+  cluster:{besoin:[],exec:['uft','postman'],donnees:['sql','kafka','bash'],anomalies:['jira','redmine'],livraison:['github','gitlab']},
+  flows:{campagne:['Campagne de test','#c084fc'],donnees:['Données & API','#67e8f9'],anomalies:['Anomalies','#fb7185'],livraison:['Livraison','#86efac']},
+  links:[
  ['alm','@besoin','module','campagne','ALM — Exigences et Plan de test : chaque cas de test est rattaché à son exigence (couverture).'],
  ['alm','@exec','module','campagne','ALM — Test Lab : les campagnes sont planifiées, exécutées et leurs résultats enregistrés.'],
  ['alm','@anomalies','module','anomalies','ALM — Defects : les anomalies trouvées pendant les tests y sont suivies.'],
@@ -413,47 +475,46 @@ const GX_LINKS=[
  ['redmine','@anomalies','usage','anomalies','Redmine : création et suivi des anomalies.'],
  ['jira','alm','integ','anomalies','ALM ⇄ Jira : les anomalies peuvent être synchronisées dans les deux sens (OpenText Connect ou outil tiers).'],
  ['github','@livraison','usage','livraison','GitHub : versioning dans la chaîne de livraison.'],
- ['gitlab','@livraison','usage','livraison','GitLab : versioning (URSSAF) et pipelines CI/CD (EDF).'],
- ['gitlab','redmine','integ','livraison','GitLab → Redmine : un numéro d’anomalie cité dans un commit devient un lien vers Redmine.'],
- ['playwright','@exec','usage','campagne','Playwright : automatisation des tests Web de bout en bout (mission EDF).'],
- ['playwright','gitlab','usage','livraison','Playwright → GitLab CI/CD : les tests automatisés s’exécutent dans les pipelines à chaque livraison (mission EDF).'],
- ['k6','@exec','futur','cicd','k6 (à découvrir) : tests de performance.'],
- ['playwright','actions','futur','cicd','Playwright → GitHub Actions : le workflow officiel lance les tests à chaque push et pull request.'],
- ['playwright','docker','futur','cicd','Playwright → Docker : une image officielle contient les navigateurs et leurs dépendances.'],
- ['k6','actions','futur','cicd','k6 → GitHub Actions : actions officielles pour lancer les tests de performance.'],
- ['postman','actions','futur','cicd','Postman → CI : Newman exécute les collections en ligne de commande dans un pipeline.'],
- ['actions','@livraison','futur','cicd','GitHub Actions (à découvrir) : lancer les tests automatiquement à chaque livraison.'],
- ['docker','@livraison','futur','cicd','Docker (à découvrir) : des environnements de test reproductibles.']
-];
-function renderGalaxy(){
- const root=$('#gxStage');if(!root||root.dataset.ready)return;root.dataset.ready='1';
- const cv=root.querySelector('canvas'),tip=root.querySelector('.gx-tip'),detail=$('#gxDetail'),pauseBtn=$('#gxPause');
+ ['gitlab','@livraison','usage','livraison','GitLab : versioning sur la mission URSSAF.'],
+ ['gitlab','redmine','integ','livraison','GitLab → Redmine : un numéro d’anomalie cité dans un commit devient un lien vers Redmine.']
+  ]}
+};
+let GX_CUR='edf',GX_GEN=0;
+function renderGalaxy(key){
+ if(!$('#gxStage'))return;if(key)GX_CUR=key;const gen=++GX_GEN,MS=GX_MISSIONS[GX_CUR],CENTER=MS.center;
+ const GX_ORDER=MS.stages.map(x=>x[0]),gxStage=k=>(MS.stages.find(x=>x[0]===k)||[k,k])[1],GX_SUB=MS.sub,GX_CLUSTER=MS.cluster,GX_FLOWS=MS.flows,GX_LINKS=MS.links;
+ const fresh=sel=>{const o=$(sel),n=o.cloneNode(true);o.replaceWith(n);return n};
+ const root=fresh('#gxStage'),detail=fresh('#gxDetail'),pauseBtn=fresh('#gxPause');
+ root.querySelectorAll('.gx-node,.gx-station').forEach(e=>e.remove());root.setAttribute('aria-label',MS.aria);$('#gxFlows').innerHTML='';
+ detail.innerHTML='<p class="gx-hint">Cliquez sur un logo ou sur une étape pour afficher son rôle dans le cycle de test.</p>';$('#gxIntroG').textContent=MS.intro;
+ root.querySelectorAll('.gx-mis').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.mission===GX_CUR));b.addEventListener('click',()=>{if(b.dataset.mission!==GX_CUR)renderGalaxy(b.dataset.mission)})});
+ const cv=root.querySelector('canvas'),tip=root.querySelector('.gx-tip');
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%1000)/1000};
  const mul=(a,b)=>a.map(r=>[0,1,2].map(j=>r[0]*b[0][j]+r[1]*b[1][j]+r[2]*b[2][j]));
  const rotY=t=>{const c=Math.cos(t),s=Math.sin(t);return[[c,0,s],[0,1,0],[-s,0,c]]};
  const rotX=t=>{const c=Math.cos(t),s=Math.sin(t);return[[1,0,0],[0,c,-s],[0,s,c]]};
  const apply=(m,v)=>[m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]];
- const POS={alm:[0,0,0]};
+ const POS={[CENTER]:[0,0,0]};
  GX_ORDER.forEach((s,si)=>{const th=si/GX_ORDER.length*Math.PI*2-Math.PI/2,C=[Math.cos(th)*1.25,0,Math.sin(th)*1.25];C.th=th;POS['@'+s]=C;
   GX_CLUSTER[s].forEach((id,k,arr)=>{const a=k/arr.length*Math.PI*2+si*1.3;POS[id]=[C[0]+Math.cos(a)*.36,(hash(id)-.5)*.45-.05,C[2]+Math.sin(a)*.36]})});
  const STARS=Array.from({length:150},(_,i)=>{const u=hash('s'+i)*2-1,t=hash('t'+i)*Math.PI*2,r=2.4+hash('r'+i)*2.6,q=Math.sqrt(1-u*u);return[Math.cos(t)*q*r,u*r*.6,Math.sin(t)*q*r,.35+hash('b'+i)*.65]});
  const on=new Set(Object.keys(GX_FLOWS));
  let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false;
- const kindOf=it=>it.id==='playwright'?['used','Mission EDF']:it.kind==='discover'?['discover','À découvrir']:['used','En mission'];
+ const kindOf=it=>it.kind==='discover'?['discover','À découvrir']:['used',GX_CUR==='edf'?'Mission EDF':'Mission URSSAF'];
  const showTool=id=>{
   const it=mById(id),[k,label]=kindOf(it),rel=GX_LINKS.filter(l=>l[0]===id||l[1]===id);
   root.querySelectorAll('.gx-node.sel').forEach(n=>n.classList.remove('sel'));root.querySelector(`.gx-node[data-id="${id}"]`).classList.add('sel');
-  detail.innerHTML=`<div class="gx-head"><div class="gx-logo">${vis(it)}</div><div><p class="gx-title">${it.n}<span class="gx-kind ${k}">${label}</span></p><p class="gx-cat">${it.cat}</p></div></div><p class="gx-txt">${it.txt}</p>${rel.length?`<ul class="gx-rel">${rel.map(l=>`<li style="--c:${GX_FLOWS[l[3]][1]}"><b>${GX_TYPES[l[2]][0]} · ${GX_FLOWS[l[3]][0]}</b>${l[4]}</li>`).join('')}</ul>`:''}<button type="button" class="gx-ask" data-ask="${it.n}">Demander à l’assistant</button>`;
+  detail.innerHTML=`<div class="gx-head"><div class="gx-logo">${vis(it)}</div><div><p class="gx-title">${it.n}<span class="gx-kind ${k}">${label}</span></p><p class="gx-cat">${it.cat}</p></div></div><p class="gx-txt">${it.txt}</p>${rel.length?`<ul class="gx-rel">${rel.map(l=>`<li style="--c:${GX_FLOWS[l[3]][1]}"><b>${GX_TYPES[l[2]][0].replace('ALM',MS.label)} · ${GX_FLOWS[l[3]][0]}</b>${l[4]}</li>`).join('')}</ul>`:''}<button type="button" class="gx-ask" data-ask="${it.n}">Demander à l’assistant</button>`;
  };
  const showStage=i=>{
-  const s=GX_ORDER[i],ids=['alm'].concat(Object.values(GX_CLUSTER).flat()).filter(id=>mById(id).st.includes(s)),rel=GX_LINKS.filter(l=>l[0]==='@'+s||l[1]==='@'+s);
-  detail.innerHTML=`<p class="gx-title">${i+1} · ${gxStage(s)}</p><p class="gx-cat">${GX_SUB[s]}</p><p class="gx-txt" style="margin-top:8px">Outils : ${ids.map(id=>mById(id).n).join(', ')}.</p><ul class="gx-rel">${rel.map(l=>`<li style="--c:${GX_FLOWS[l[3]][1]}"><b>${GX_TYPES[l[2]][0]} · ${GX_FLOWS[l[3]][0]}</b>${l[4]}</li>`).join('')}</ul>`;
+  const s=GX_ORDER[i],ids=[...new Set(GX_CLUSTER[s].concat(GX_LINKS.filter(l=>l[1]==='@'+s).map(l=>l[0])))].filter(x=>x[0]!=='@'),rel=GX_LINKS.filter(l=>l[0]==='@'+s||l[1]==='@'+s);
+  detail.innerHTML=`<p class="gx-title">${i+1} · ${gxStage(s)}</p><p class="gx-cat">${GX_SUB[s]}</p><p class="gx-txt" style="margin-top:8px">Outils : ${ids.map(id=>mById(id).n).join(', ')}.</p><ul class="gx-rel">${rel.map(l=>`<li style="--c:${GX_FLOWS[l[3]][1]}"><b>${GX_TYPES[l[2]][0].replace('ALM',MS.label)} · ${GX_FLOWS[l[3]][0]}</b>${l[4]}</li>`).join('')}</ul>`;
  };
  detail.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)askAssistant('Que dit le CV sur '+b.dataset.ask+' ?')});
  const S={yaw:-.35,yawT:null,pitch:.6,zoom:1,zoomT:1,T:[0,0,0],TT:[0,0,0],focus:-1,hover:null,hoverLink:null,mx:0,my:0,segs:[]};
- const ids=['alm'].concat(Object.values(GX_CLUSTER).flat());
- const nodes=ids.map(id=>{const it=mById(id),b=document.createElement('button');b.type='button';b.className='gx-node'+(it.kind==='discover'?' discover':'')+(id==='alm'?' sun':'');b.dataset.id=id;b.title=it.n;b.setAttribute('aria-label',`${it.n} — ${it.cat}`);b.innerHTML=vis(it);root.appendChild(b);
+ const ids=[CENTER].concat(Object.values(GX_CLUSTER).flat());
+ const nodes=ids.map(id=>{const it=mById(id),b=document.createElement('button');b.type='button';b.className='gx-node'+(it.kind==='discover'?' discover':'')+(id===CENTER?' sun':'');b.dataset.id=id;b.title=it.n;b.setAttribute('aria-label',`${it.n} — ${it.cat}`);b.innerHTML=vis(it);root.appendChild(b);
   b.addEventListener('click',()=>showTool(id));b.addEventListener('mouseenter',()=>S.hover=id);b.addEventListener('mouseleave',()=>S.hover=null);b.addEventListener('focus',()=>S.hover=id);b.addEventListener('blur',()=>S.hover=null);return{id,b}});
  const focusOn=i=>{S.focus=i;stations.forEach((b,k)=>b.classList.toggle('on',k===i));if(i<0){S.TT=[0,0,0];S.zoomT=1;S.yawT=null;return}
   const C=POS['@'+GX_ORDER[i]];S.TT=[C[0]*.85,0,C[2]*.85];S.zoomT=1.5;let t=-Math.PI/2-C.th;while(t-S.yaw>Math.PI)t-=2*Math.PI;while(t-S.yaw<-Math.PI)t+=2*Math.PI;S.yawT=t};
@@ -479,6 +540,7 @@ function renderGalaxy(){
  const parts=GX_LINKS.map((l,i)=>({i,t:hash('p'+i),sp:.16+hash('q'+i)*.14}));
  let last=performance.now();
  function frame(now){
+  if(gen!==GX_GEN)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(visible&&!document.hidden){
    if(!paused){if(S.yawT===null)S.yaw+=dt*.1;parts.forEach(p=>p.t=(p.t+dt*p.sp)%1)}
@@ -492,7 +554,7 @@ function renderGalaxy(){
    STARS.forEach(s=>{const p=proj(s);if(p[2]<=0)return;g.fillStyle=`rgba(239,231,245,${(s[3]*.65*clamp((p[3]+4)/6,.15,1)).toFixed(3)})`;g.fillRect(p[0],p[1],1.3*p[2],1.3*p[2])});
    g.save();g.globalCompositeOperation='lighter';
    for(let i=0;i<96;i++){const a=i/96*Math.PI*2,p=proj([Math.cos(a)*1.25,0,Math.sin(a)*1.25]);g.fillStyle=`rgba(138,92,176,${(.05+.1*(p[3]+1)/2).toFixed(3)})`;g.beginPath();g.arc(p[0],p[1],1.5,0,7);g.fill()}
-   const sun=proj(POS.alm),sg=g.createRadialGradient(sun[0],sun[1],0,sun[0],sun[1],SC*.7*sun[2]);sg.addColorStop(0,'rgba(255,240,255,.55)');sg.addColorStop(.25,'rgba(192,132,252,.35)');sg.addColorStop(1,'rgba(192,132,252,0)');g.fillStyle=sg;g.beginPath();g.arc(sun[0],sun[1],SC*.7*sun[2],0,7);g.fill();
+   const sun=proj(POS[CENTER]),sg=g.createRadialGradient(sun[0],sun[1],0,sun[0],sun[1],SC*.7*sun[2]);sg.addColorStop(0,'rgba(255,246,214,.6)');sg.addColorStop(.25,'rgba(245,196,81,.38)');sg.addColorStop(1,'rgba(245,196,81,0)');g.fillStyle=sg;g.beginPath();g.arc(sun[0],sun[1],SC*.7*sun[2],0,7);g.fill();
    GX_ORDER.forEach((s,i)=>{const p=proj(POS['@'+s]),rr=SC*.5*p[2],gr=g.createRadialGradient(p[0],p[1],0,p[0],p[1],rr);gr.addColorStop(0,`rgba(160,127,192,${S.focus===i?.34:.16})`);gr.addColorStop(1,'rgba(160,127,192,0)');g.fillStyle=gr;g.beginPath();g.arc(p[0],p[1],rr,0,7);g.fill();g.fillStyle='rgba(239,231,245,.9)';g.beginPath();g.arc(p[0],p[1],4*p[2],0,7);g.fill()});
    S.segs=[];
    const shown=i=>on.has(GX_LINKS[i][3]);
@@ -504,7 +566,7 @@ function renderGalaxy(){
    g.restore();
    const ns=clamp(Math.min(w,h)*.078,28,50),active=new Set();
    GX_LINKS.forEach((l,i)=>{if(shown(i)&&isHi(i)){active.add(l[0]);active.add(l[1])}});
-   nodes.forEach(n=>{const q=proj(POS[n.id]),st=n.b.style,s=n.id==='alm'?ns*1.5:ns;st.width=st.height=s+'px';st.fontSize=s*.28+'px';st.transform=`translate(${q[0]-s/2}px,${q[1]-s/2}px) scale(${q[2].toFixed(3)})`;st.zIndex=String(1000+Math.round(q[3]*100));st.opacity=(active.has(n.id)?clamp(.5+.5*(q[3]+1)/2,.5,1):.25).toFixed(2)});
+   nodes.forEach(n=>{const q=proj(POS[n.id]),st=n.b.style,s=n.id===CENTER?ns*1.5:ns;st.width=st.height=s+'px';st.fontSize=s*.28+'px';st.transform=`translate(${q[0]-s/2}px,${q[1]-s/2}px) scale(${q[2].toFixed(3)})`;st.zIndex=String(1000+Math.round(q[3]*100));st.opacity=(active.has(n.id)?clamp(.5+.5*(q[3]+1)/2,.5,1):.25).toFixed(2)});
    stations.forEach((b,i)=>{const q=proj(POS['@'+GX_ORDER[i]]),dx=q[0]-sun[0],dy=q[1]-sun[1],dl=Math.hypot(dx,dy)||1,push=SC*.62*q[2],px=clamp(q[0]+dx/dl*push-b.offsetWidth/2,4,w-b.offsetWidth-4),py=clamp(q[1]+dy/dl*push-b.offsetHeight/2,40,h-b.offsetHeight-4);b.style.transform=`translate(${px}px,${py}px)`;b.style.zIndex='500';b.style.opacity=(active.has('@'+GX_ORDER[i])||S.focus===i)?'1':'.45'});
   }
   requestAnimationFrame(frame);
@@ -611,7 +673,7 @@ const OFFER_CRITERIA=[
  {label:'Agile / Scrum',terms:['agile scrum','agile/scrum','scrum'],status:'unconfirmed',evidence:'Cette méthode n’est pas explicitement documentée dans le CV.'},
  {label:'Jira',terms:['jira'],status:'confirmed',evidence:'Jira figure parmi les outils utilisés en mission.'},
  {label:'Cypress',terms:['cypress'],status:'unconfirmed',evidence:'Cypress n’est pas mentionné parmi les compétences du CV.'},
- {label:'TypeScript',terms:['typescript'],status:'unconfirmed',evidence:'TypeScript n’est pas mentionné parmi les compétences du CV.'},
+ {label:'TypeScript / JavaScript',terms:['typescript','javascript'],status:'confirmed',evidence:'Langage des tests Playwright sur la mission EDF.'},
  {label:'Appium',terms:['appium'],status:'unconfirmed',evidence:'Appium n’est pas mentionné parmi les compétences du CV.'},
  {label:'WebdriverIO',terms:['webdriverio','webdriver io'],status:'unconfirmed',evidence:'WebdriverIO n’est pas mentionné parmi les compétences du CV.'},
  {label:'Tests mobiles',terms:['tests mobile','test mobile','scope mobile','applications mobiles'],status:'unconfirmed',evidence:'Une expérience de tests mobiles n’est pas explicitement documentée.'},

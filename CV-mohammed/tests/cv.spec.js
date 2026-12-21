@@ -12,10 +12,10 @@ test('le CV se charge sans erreur JavaScript', async ({ page }) => {
   expect(page.jsErrors).toEqual([]);
 });
 
-test('le bouton « Exporter en PDF » ouvre l’impression', async ({ page }) => {
-  await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
-  await page.getByRole('button', { name: 'Exporter en PDF' }).click();
-  expect(await page.evaluate(() => window.__printed)).toBe(1);
+test('le bouton « Exporter en PDF » télécharge le PDF validé', async ({ page }) => {
+  const link = page.getByRole('link', { name: 'Exporter en PDF' });
+  await expect(link).toHaveAttribute('href', 'cv.pdf');
+  await expect(link).toHaveAttribute('download', '');
 });
 
 test('le lien ?print=1 lance l’impression automatiquement', async ({ page }) => {
@@ -54,5 +54,28 @@ test.describe('export PDF (moteur Chromium)', () => {
     const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
     const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
     expect(pages).toBe(1);
+  });
+});
+
+// Stabilité du CV une page : si un ajout de texte fait déborder une colonne,
+// le PDF passerait sur 2 pages ou couperait la fin. Ces tests le signalent avant publication.
+test.describe('stabilité du CV une page', () => {
+  test('aucune colonne ne déborde de la page A4 à l’impression', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' });
+    const cols = await page.evaluate(() => [...document.querySelectorAll('#page .side, #page .main')]
+      .map((el) => ({ cls: el.className, over: el.scrollHeight - el.clientHeight })));
+    for (const c of cols) expect(c.over, `la colonne « ${c.cls} » déborde de ${c.over} px`).toBeLessThanOrEqual(1);
+    const page297 = await page.evaluate(() => document.querySelector('#page').getBoundingClientRect().height);
+    expect(page297).toBeLessThanOrEqual(1123);
+  });
+
+  test('la barre d’outils n’apparaît pas à l’impression', async ({ page }) => {
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.toolbar')).toBeHidden();
+  });
+
+  test('ligatures désactivées : « fi » reste lisible par les ATS', async ({ page }) => {
+    const lig = await page.evaluate(() => getComputedStyle(document.body).fontVariantLigatures);
+    expect(lig).toBe('none');
   });
 });
