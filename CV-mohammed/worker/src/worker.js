@@ -2,6 +2,8 @@
 // Les clés restent des secrets Cloudflare (GEMINI_API_KEY, OPENROUTER_API_KEY), jamais dans le code.
 // Ordre d'appel : plusieurs modèles Gemini, puis plusieurs modèles OpenRouter (gratuits d'abord).
 // Le portfolio abandonne après 30 s : le relais s'arrête avant (DEADLINE_MS).
+// Mesure d'audience anonyme : routes /hit, /stats et /dashboard (voir stats.js).
+import { recordHit, getStats, dashboard } from './stats.js';
 
 const ALLOWED_ORIGINS = ['https://medbk1997.github.io', 'http://localhost:8000'];
 // Vagues de modèles interrogés en parallèle : la première réponse valide l'emporte.
@@ -178,8 +180,14 @@ export default {
       return json({ status: 'ok', service: 'cv-gemini-relay', providers: ['gemini', 'openrouter'] }, 200);
     }
 
+    if (request.method === 'GET' && url.pathname === '/dashboard') return dashboard();
+    if (request.method === 'GET' && url.pathname === '/stats') return getStats(request, env);
+
     const origin = request.headers.get('Origin');
     if (!origin || !(ALLOWED_ORIGINS.includes(origin) || (env.DEV_ORIGIN && origin === env.DEV_ORIGIN))) return json({ error: 'Origine non autorisée.' }, 403);
+    if (request.method === 'POST' && url.pathname === '/hit') {
+      try { return await recordHit(request, env); } catch (e) { console.error('hit', e.message); return new Response(null, { status: 204 }); }
+    }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== 'POST') return json({ error: 'Méthode non autorisée.' }, 405, origin);
 

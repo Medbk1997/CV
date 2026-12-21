@@ -4,6 +4,9 @@
   "workers_dev": true,
   "preview_urls": true,
   "compatibility_date": "2024-09-23",
+  "d1_databases": [
+    { "binding": "STATS_DB", "database_name": "cv-stats", "database_id": "f0b21680-9798-41ee-b0a3-251107e9f788" }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ],

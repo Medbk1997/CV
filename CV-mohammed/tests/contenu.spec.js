@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 // Règles de contenu, vérifiées dans le code source (y compris les textes générés en JavaScript,
 // comme les réponses de l'assistant) : elles valent donc aussi pour le PDF tiré de cv.html.
-const FILES = ['index.html', 'cv.html', 'worker/index.js'];
+const FILES = ['index.html', 'cv.html', 'worker/src/worker.js'];
 
 for (const file of FILES) {
   test(`${file} : aucune date de disponibilité`, async () => {

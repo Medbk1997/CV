@@ -209,3 +209,26 @@ test.describe('galaxie des outils', () => {
     await expect(page.getByRole('region', { name: 'Assistant du CV' })).toBeVisible();
   });
 });
+
+test.describe('mesure d’audience anonyme', () => {
+  test('aucune donnée envoyée depuis le serveur local (seul le site publié est mesuré)', async ({ page }) => {
+    const hits = [];
+    page.on('request', (r) => { if (r.url().includes('/hit')) hits.push(r.url()); });
+    await page.reload();
+    await page.locator('a[href*="cv.pdf"]').first().dispatchEvent('click');
+    await page.waitForTimeout(500);
+    expect(hits).toEqual([]);
+  });
+
+  test('« Ne pas compter mes visites » se bascule et est mémorisé', async ({ page }) => {
+    const btn = page.locator('#noTrack');
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => localStorage.getItem('mkb-notrack'))).toBe('1');
+    await page.reload();
+    await expect(page.locator('#noTrack')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('#noTrack').click();
+    expect(await page.evaluate(() => localStorage.getItem('mkb-notrack'))).toBeNull();
+  });
+});

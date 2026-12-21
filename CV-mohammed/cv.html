@@ -124,7 +124,7 @@ body{font-family:Ubuntu,Arial,sans-serif;font-variant-ligatures:none;font-featur
    <p class="role">Test Lead · QA Engineer · Automatisation des tests</p>
    <p class="sub">Sogeti France · missions EDF et URSSAF · Lyon et périphérie</p>
   </div>
-  <a class="portfolio-qr" href="https://medbk1997.github.io/CV/CV-mohammed/" target="_blank" rel="noopener noreferrer" aria-label="Découvrir mon portfolio interactif">
+  <a class="portfolio-qr" href="https://medbk1997.github.io/CV/CV-mohammed/?src=cv-lien" target="_blank" rel="noopener noreferrer" aria-label="Découvrir mon portfolio interactif">
    <img src="assets/img/qr-portfolio.svg" alt="" aria-hidden="true">
    <span>Découvrir mon portfolio interactif</span>
   </a>
@@ -166,6 +166,12 @@ body{font-family:Ubuntu,Arial,sans-serif;font-variant-ligatures:none;font-featur
 </main>
 
 <script>
+/* Mesure d'audience anonyme (sans cookie, voir worker/src/stats.js) */
+(()=>{const on=()=>{try{return location.hostname==='medbk1997.github.io'&&localStorage.getItem('mkb-notrack')!=='1'&&navigator.doNotTrack!=='1'&&!/[?&]print=1/.test(location.search)}catch(e){return false}};
+ const send=p=>{if(!on()||!navigator.sendBeacon)return;p.page='cv';try{navigator.sendBeacon('https://cv-gemini-relay.mohammedkella8.workers.dev/hit',new Blob([JSON.stringify(p)],{type:'text/plain'}))}catch(e){}};
+ const q=new URLSearchParams(location.search);send({t:'pageview',src:q.get('src')||q.get('utm_source')||'',ref:document.referrer||''});
+ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(/cv\.pdf/.test(h))send({t:'event',name:'pdf'});else if(h.startsWith('mailto:'))send({t:'event',name:'email'});else if(/linkedin\.com/.test(h))send({t:'event',name:'linkedin'})},true)})();
+
 (function(){var p=document.getElementById('page');function fit(){if(matchMedia('print').matches)return;var w=window.innerWidth-16,full=794;p.style.zoom=w<full?(w/full):1}fit();addEventListener('resize',fit);addEventListener('beforeprint',function(){p.style.zoom=1});addEventListener('afterprint',fit)})();
 if(new URLSearchParams(location.search).get('print')==='1')addEventListener('load',function(){window.print()},{once:true});
 </script>
