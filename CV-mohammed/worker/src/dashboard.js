@@ -71,6 +71,8 @@ const countryName=c=>!c?'Inconnu':(region?.of(c)||c);
 const LABELS={pdf:'Téléchargements du CV PDF',assistant:'Questions à l’assistant',offre:'Offres analysées',email:'Clics « E-mail »',linkedin:'Clics « LinkedIn »',galaxie:'Ouvertures de la galaxie',portfolio:'Portfolio',cv:'CV en ligne',direct:'Accès direct',qr:'QR code (CV papier)','cv-lien':'Lien du CV (PDF ou en ligne)',interne:'Navigation interne',linkedin_src:'LinkedIn',google:'Google',bing:'Bing','e-mail':'Messagerie'};
 const srcLabel=k=>k==='linkedin'?'LinkedIn':(LABELS[k]||k||'Inconnu');
 let pw=sessionStorage.getItem('cvstats')||'',days=30;
+// Raccourci du bureau : mot de passe passé après « #k= » (jamais envoyé au serveur), effacé de l'adresse aussitôt.
+{const k=new URLSearchParams(location.hash.slice(1)).get('k');if(k){pw=k;sessionStorage.setItem('cvstats',k);history.replaceState(null,'',location.pathname)}}
 
 async function load(){
  const r=await fetch('/stats?days='+days,{headers:{Authorization:'Bearer '+pw},cache:'no-store'});
